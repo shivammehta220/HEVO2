@@ -1,4 +1,4 @@
-# HEVO2 — Hypercube Evolution Revived
+# HEVO2
 
 A fully revived Hypercube Evolution build featuring Klipper, linear rails, Eddy Duo, and high-flow extrusion — engineered for large-format prototyping.
 
@@ -99,7 +99,6 @@ Dual auxiliary fans provide steady airflow across the entire print. Unlike the p
 ```
 HEVO2/
 ├── cad/              # CAD source files (Fusion 360, STEP, etc.)
-├── stl/              # Printable STL files
 ├── klipper-config/   # Klipper configuration files
 ├── home-assistant/   # Home Assistant automations and configs
 ├── images/           # Build photos and reference images

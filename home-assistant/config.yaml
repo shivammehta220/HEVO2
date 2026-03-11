@@ -1,0 +1,1259 @@
+views:
+  - type: sections
+    max_columns: 4
+    title: P1S
+    path: printer
+    icon: mdi:printer-3d-nozzle
+    sections:
+      - type: grid
+        cards:
+          - show_state: true
+            show_name: true
+            camera_view: auto
+            fit_mode: cover
+            type: picture-entity
+            entity: camera.p1s_camera
+            camera_image: camera.p1s_camera
+          - show_state: true
+            show_name: false
+            camera_view: auto
+            fit_mode: cover
+            type: picture-entity
+            entity: camera.p1s_cam_p1s_cam
+          - type: vertical-stack
+            cards:
+              - type: vertical-stack
+                cards:
+                  - type: custom:mushroom-title-card
+                    title: ''
+                    subtitle: Print Details
+                    alignment: center
+                  - type: custom:mushroom-entity-card
+                    entity: sensor.p1s_task_name
+                    name: Task
+                    icon: mdi:clipboard-text
+                  - type: horizontal-stack
+                    cards:
+                      - type: custom:mushroom-entity-card
+                        entity: sensor.p1s_print_progress
+                        name: Progress
+                        icon: mdi:progress-helper
+                      - type: custom:mushroom-template-card
+                        primary: Layer
+                        icon_color: var(--rgb-state-entity)
+                        secondary: >-
+                          {{states('sensor.p1s_current_layer')}} /
+                          {{states('sensor.p1s_total_layer_count')}}
+                        icon: mdi:layers
+              - type: custom:tabbed-card
+                options: {}
+                tabs:
+                  - card:
+                      type: vertical-stack
+                      cards:
+                        - type: entities
+                          entities:
+                            - entity: sensor.p1s_current_stage
+                              name: Stage
+                            - entity: binary_sensor.p1s_hms_errors
+                              name: HMS Notifications
+                            - entity: sensor.p1s_start_time
+                              name: Start Time
+                              secondary_info: last-changed
+                            - entity: sensor.p1s_end_time
+                              name: End Time
+                            - entity: sensor.p1s_remaining_time
+                              name: Remaining Time
+                            - entity: binary_sensor.p1s_firmware_update
+                              name: Firmware
+                            - entity: sensor.p1s_active_tray
+                              name: Current Filament
+                    attributes:
+                      label: Details
+      - type: grid
+        cards:
+          - type: picture-elements
+            elements:
+              - type: conditional
+                conditions:
+                  - condition: state
+                    state_not: unavailable
+                    entity: sensor.ams_id
+                  - condition: state
+                    state_not: unknown
+                    entity: sensor.ams_id
+                elements:
+                  - type: state-label
+                    entity: sensor.ams_id
+                    tap_action:
+                      action: none
+                    style:
+                      top: 77%
+                      left: 9.6%
+                      text-align: center
+                      font-size: 0.8em
+                      background-color: rgba(0,0,0,0)
+                      box-shadow: 0 0 3px 3px rgba(0, 0, 0, 0)
+                      border-radius: 10px
+                      pointer-events: none
+                      color: '#FFFFFF'
+              - type: custom:config-template-card
+                entities:
+                  - sensor.p1s_ams_1_tray_1
+                element:
+                  type: state-icon
+                  entity: sensor.p1s_ams_1_tray_1
+                  icon: >-
+                    ${states['sensor.p1s_ams_1_tray_1'].state.toLowerCase() !=
+                    'empty' ? 'fapro:filament-1' : 'mdi:tray' }
+                style:
+                  top: 28%
+                  left: 21.4%
+                  '--paper-item-icon-color': var(--tray_1_color)
+                  background-color: rgba(0,0,0,0.5)
+                  box-shadow: 0 0 5px 5px var(--tray_1_bg)
+                  border-radius: 50px
+                  '--mdc-icon-size': 2.4em
+              - type: state-label
+                entity: sensor.p1s_ams_1_tray_1
+                attribute: type
+                tap_action:
+                  action: none
+                style:
+                  top: 77%
+                  left: 21%
+                  text-align: center
+                  font-size: 1em
+                  background-color: rgba(0,0,0,0.4)
+                  box-shadow: 0 0 5px 5px rgba(0, 0, 0, 0.4)
+                  border-radius: 50px
+                  pointer-events: none
+                  color: '#FFFFFF'
+              - type: custom:config-template-card
+                entities:
+                  - sensor.p1s_ams_1_tray_2
+                element:
+                  type: state-icon
+                  entity: sensor.p1s_ams_1_tray_2
+                  icon: >-
+                    ${states['sensor.p1s_ams_1_tray_2'].state.toLowerCase() !=
+                    'empty' ? 'fapro:filament-1' : 'mdi:tray' }
+                style:
+                  top: 28%
+                  left: 39.7%
+                  '--paper-item-icon-color': var(--tray_2_color)
+                  background-color: rgba(0,0,0,0.5)
+                  box-shadow: 0 0 5px 5px var(--tray_2_bg)
+                  border-radius: 50px
+                  '--mdc-icon-size': 2.4em
+              - type: state-label
+                entity: sensor.p1s_ams_1_tray_2
+                attribute: type
+                tap_action:
+                  action: none
+                style:
+                  top: 77%
+                  left: 40%
+                  text-align: center
+                  font-size: 1em
+                  background-color: rgba(0,0,0,0.4)
+                  box-shadow: 0 0 5px 5px rgba(0, 0, 0, 0.4)
+                  border-radius: 50px
+                  pointer-events: none
+                  color: '#FFFFFF'
+              - type: custom:config-template-card
+                entities:
+                  - sensor.p1s_ams_1_tray_3
+                element:
+                  type: state-icon
+                  entity: sensor.p1s_ams_1_tray_3
+                  icon: >-
+                    ${states['sensor.p1s_ams_1_tray_3'].state.toLowerCase() !=
+                    'empty' ? 'fapro:filament-1' : 'mdi:tray' }
+                style:
+                  top: 28%
+                  left: 59.7%
+                  '--paper-item-icon-color': var(--tray_3_color)
+                  background-color: rgba(0,0,0,0.5)
+                  box-shadow: 0 0 5px 5px var(--tray_3_bg)
+                  border-radius: 50px
+                  '--mdc-icon-size': 2.4em
+              - type: state-label
+                entity: sensor.p1s_ams_1_tray_3
+                attribute: type
+                tap_action:
+                  action: none
+                style:
+                  top: 77%
+                  left: 60%
+                  text-align: center
+                  font-size: 1em
+                  background-color: rgba(0,0,0,0.4)
+                  box-shadow: 0 0 5px 5px rgba(0, 0, 0, 0.4)
+                  border-radius: 50px
+                  pointer-events: none
+                  color: '#FFFFFF'
+              - type: custom:config-template-card
+                entities:
+                  - sensor.p1s_ams_1_tray_4
+                element:
+                  type: state-icon
+                  entity: sensor.p1s_ams_1_tray_4
+                  icon: >-
+                    ${states['sensor.p1s_ams_1_tray_4'].state.toLowerCase() !=
+                    'empty' ? 'fapro:filament-1' : 'mdi:tray' }
+                style:
+                  top: 28%
+                  left: 79.6%
+                  '--paper-item-icon-color': var(--tray_4_color)
+                  background-color: rgba(0,0,0,0.5)
+                  box-shadow: 0 0 5px 5px var(--tray_4_bg)
+                  border-radius: 50px
+                  '--mdc-icon-size': 2.4em
+              - type: state-label
+                entity: sensor.p1s_ams_1_tray_4
+                attribute: type
+                tap_action:
+                  action: none
+                style:
+                  top: 77%
+                  left: 79.6%
+                  text-align: center
+                  font-size: 1em
+                  background-color: rgba(0,0,0,0.4)
+                  box-shadow: 0 0 5px 5px rgba(0, 0, 0, 0.4)
+                  border-radius: 50px
+                  pointer-events: none
+                  color: '#FFFFFF'
+              - type: conditional
+                conditions:
+                  - entity: sensor.p1s_print_status
+                    state_not: offline
+                elements:
+                  - type: conditional
+                    conditions:
+                      - entity: sensor.ams_ams_temperature
+                        state_not:
+                          - unavailable
+                          - unknown
+                    elements:
+                      - entity: sensor.ams_ams_temperature
+                        type: state-badge
+                        style:
+                          top: 50.75%
+                          left: 8%
+                          font-size: 0.75em
+                          color: rgba(0,0,0,0)
+                  - type: custom:config-template-card
+                    entities:
+                      - sensor.p1s_ams_1_humidity_index
+                    element:
+                      type: state-icon
+                      entity: sensor.p1s_ams_1_humidity_index
+                      icon: >-
+                        ${'fapro:humidity-level-dark-' +
+                        states['sensor.p1s_ams_1_humidity_index'].state +
+                        '#fullcolor'}
+                    style:
+                      top: 38.5%
+                      left: 92.5%
+                      background-color: '#1c1c1c'
+                      border-radius: 50px
+                      border: 0.12em solid var(--humidity-border-color)
+                      '--mdc-icon-size': 2.05em
+            image: /local/media/bambuprinter/AMS_2.png
+            card_mod:
+              style: |
+                ha-card {
+                  background: none !important;
+                  border: none !important;
+                  box-shadow: none !important;
+                  --humidity-border-color: {% if states('sensor.ams_humidity_index')  != 'unavailable' and states('sensor.ams_humidity_index') | int > 3 %} rgba(255, 255, 126, 0.5); {% elif states('sensor.ams_humidity_index')  != 'unavailable' and states('sensor.ams_humidity_index') | int > 1 %} rgba(228,127,97,1.0); {% else %} rgba(194,74,72,1.0); {% endif %}
+                  --tray_1_color: {% if is_state_attr('sensor.p1s_ams_1_tray_1', 'color', '#00000000') %} rgb(255, 255, 255); {% else %} {{state_attr('sensor.p1s_ams_1_tray_1', 'color') }}; {% endif %}
+                  --tray_2_color: {% if is_state_attr('sensor.p1s_ams_1_tray_2', 'color', '#00000000') %} rgb(255, 255, 255); {% else %} {{state_attr('sensor.p1s_ams_1_tray_2', 'color') }}; {% endif %}
+                  --tray_3_color: {% if is_state_attr('sensor.p1s_ams_1_tray_3', 'color', '#00000000') %} rgb(255, 255, 255); {% else %} {{state_attr('sensor.p1s_ams_1_tray_3', 'color') }}; {% endif %}
+                  --tray_4_color: {% if is_state_attr('sensor.p1s_ams_1_tray_4', 'color', '#00000000') %} rgb(255, 255, 255); {% else %} {{state_attr('sensor.p1s_ams_1_tray_4', 'color') }}; {% endif %}
+                  --tray_1_bg: {% if is_state_attr('sensor.p1s_ams_1_tray_1', 'active', true) %} rgba(255, 255, 126, 0.5); {% else %} rgba(0,0,0,0.5); {% endif %}
+                  --tray_2_bg: {% if is_state_attr('sensor.p1s_ams_1_tray_2', 'active', true) %} rgba(255, 255, 126, 0.5); {% else %} rgba(0,0,0,0.5); {% endif %}
+                  --tray_3_bg: {% if is_state_attr('sensor.p1s_ams_1_tray_3', 'active', true) %} rgba(255, 255, 126, 0.5); {% else %} rgba(0,0,0,0.5); {% endif %}
+                  --tray_4_bg: {% if is_state_attr('sensor.p1s_ams_1_tray_4', 'active', true) %} rgba(255, 255, 126, 0.5); {% else %} rgba(0,0,0,0.5); {% endif %}
+                }
+          - type: picture-elements
+            elements:
+              - type: conditional
+                conditions:
+                  - entity: sensor.p1s_print_status
+                    state_not: offline
+                elements:
+                  - type: custom:config-template-card
+                    entities:
+                      - sensor.p1s_wi_fi_signal
+                    element:
+                      type: state-icon
+                      entity: sensor.p1s_wi_fi_signal
+                      icon: >-
+                        ${states['sensor.p1s_wi_fi_signal'].state > -50 ?
+                        'mdi:wifi-strength-4' :
+                          states['sensor.p1s_wi_fi_signal'].state > -60 ?
+                        'mdi:wifi-strength-3' :
+                          states['sensor.p1s_wi_fi_signal'].state > -67 ?
+                        'mdi:wifi-strength-2' :
+                          states['sensor.p1s_wi_fi_signal'].state > -70 ?
+                        'mdi:wifi-strength-1-alert' :
+                        'mdi:wifi-strength-outline'}
+                    style:
+                      left: 67%
+                      top: 13.2%
+                      font-size: 0.8em
+                      color: rgba(0,0,0,0)
+                      '--paper-item-icon-color': >-
+                        ${states['sensor.p1s_wi_fi_signal'].state > -50 ?
+                        'green' :
+                          states['sensor.p1s_wi_fi_signal'].state > -60 ?
+                        'yellow' :
+                          states['sensor.p1s_wi_fi_signal'].state > -67 ?
+                        'orange' :
+                          states['sensor.p1s_wi_fi_signal'].state > -70 ?
+                        'red' : 'red'}
+                  - entity: light.p1s_chamber_light
+                    type: state-icon
+                    style:
+                      top: 46%
+                      left: 18%
+                      '--mdc-icon-size': 2.6em
+                    tap_action:
+                      action: toggle
+                  - entity: sensor.p1s_print_status
+                    type: state-label
+                    style:
+                      top: 6.5%
+                      left: 23.69%
+                      font-size: 1em
+                      color: '#FFFFFF'
+                  - type: conditional
+                    conditions:
+                      - entity: sensor.p1s_print_status
+                        state:
+                          - running
+                          - pause
+                    elements:
+                      - type: conditional
+                        conditions:
+                          - entity: image.p1s_cover_image
+                            state_not: unavailable
+                        elements:
+                          - type: custom:hui-element
+                            card_type: picture-entity
+                            show_name: false
+                            show_state: false
+                            entity: image.p1s_cover_image
+                            style:
+                              top: 50%
+                              left: 50%
+                              transform: translate(-45%, -40%) scale(75%, 75%)
+                              '--ha-card-border-width': 0px
+                              '--ha-card-background': none
+                      - entity: sensor.p1s_print_progress
+                        type: state-badge
+                        tap_action:
+                          action: none
+                        style:
+                          top: 18.5%
+                          left: 81%
+                          font-size: 1em
+                          color: rgba(0,0,0,0)
+                          '--label-badge-red': '#11739D'
+                  - entity: sensor.p1s_nozzle_temperature
+                    type: state-badge
+                    style:
+                      top: 31%
+                      left: 51%
+                      font-size: 0.8em
+                      color: rgba(0,0,0,0)
+                  - entity: sensor.p1s_bed_temperature
+                    type: state-badge
+                    style:
+                      top: 78%
+                      left: 51%
+                      font-size: 0.8em
+                      color: rgba(0,0,0,0)
+                  - type: conditional
+                    conditions:
+                      - entity: sensor.p1s_chamber_temperature
+                        state_not:
+                          - unavailable
+                          - unknown
+                    elements:
+                      - entity: sensor.p1s_chamber_temperature
+                        type: state-badge
+                        style:
+                          font-size: 0.8em
+                          top: 31%
+                          left: 19%
+                          color: rgba(0,0,0,0)
+            card_mod:
+              style: |
+                ha-card {
+                  box-shadow: none !important;
+                  background: none !important;
+                  border: none !important;
+                }
+            image: /local/media/bambuprinter/on_p1s.png
+            entity: light.p1s_chamber_light
+            state_image:
+              unavailable: /local/media/bambuprinter/off_p1s.png
+              'on': /local/media/bambuprinter/on_p1s.png
+              'off': /local/media/bambuprinter/off_p1s.png
+          - type: picture-elements
+            elements:
+              - type: custom:config-template-card
+                entities:
+                  - sensor.p1s_externalspool_external_spool
+                element:
+                  type: state-icon
+                  entity: sensor.p1s_externalspool_external_spool
+                  icon: >-
+                    ${states['sensor.p1s_externalspool_external_spool'].state.toLowerCase()
+                    != 'empty' ? 'fapro:filament-1' : 'mdi:tray' }
+                style:
+                  top: 50%
+                  left: 50%
+                  transform: translate(-50%, -50%) scale(200%)
+                  '--paper-item-icon-color': var(--tray_vt_color)
+                  background-color: rgba(0,0,0,0.5)
+                  box-shadow: 0 0 5px 5px var(--tray_vt_bg)
+                  border-radius: 50px
+                  '--mdc-icon-size': 1.8em
+              - type: state-label
+                entity: sensor.p1s_externalspool_external_spool
+                attribute: type
+                tap_action:
+                  action: none
+                style:
+                  top: 50%
+                  left: 85%
+                  text-align: center
+                  font-size: 1em
+                  background-color: rgba(0,0,0,0.4)
+                  box-shadow: 0 0 5px 5px rgba(0, 0, 0, 0.4)
+                  border-radius: 50px
+                  pointer-events: none
+                  color: '#FFFFFF'
+            image: /local/media/bambuprinter/spool.png
+            card_mod:
+              style: |
+                ha-card {
+                  margin-left: auto;
+                  margin-right: auto;
+                  width: 60%;
+                  height: 60%;
+                  background: none !important;
+                  border: none !important;
+                  box-shadow: none !important;
+                  --tray_vt_color: {{state_attr('sensor.p1s_externalspool_external_spool', 'color') }};
+                  --tray_vt_bg: {% if is_state_attr('sensor.p1s_externalspool_external_spool', 'active', true) %} rgba(255, 255, 126, 0.5); {% else %} rgba(0,0,0,0.5); {% endif %}
+                }
+          - show_state: true
+            show_name: true
+            camera_view: auto
+            fit_mode: cover
+            type: picture-entity
+            entity: image.p1s_cover_image
+      - type: grid
+        cards:
+          - type: vertical-stack
+            cards:
+              - type: custom:button-card
+                entity: switch.empty
+                name: p1s
+                icon: mdi:printer-3d
+                show_icon: true
+                show_state: false
+                layout: icon_name
+                tap_action:
+                  action: |
+                    [[[
+                      if (entity) return 'toggle';
+                      else return 'none';
+                    ]]]
+                confirmation:
+                  text: Toggle Printer Power?
+                state:
+                  - value: 'on'
+                    icon: mdi:power
+                    color: green
+                  - value: 'off'
+                    icon: mdi:power
+                    color: grey
+                styles:
+                  grid:
+                    - grid-template-columns: |
+                        [[[
+                          if (entity) return '20% 1fr 20%';
+                          else return '20% 1fr 20%';
+                        ]]]
+                  icon:
+                    - width: |
+                        [[[
+                          if (entity) return '65px';
+                          else return '0px';
+                        ]]]
+                    - padding-left: 20px
+                  name:
+                    - text-wrap: balance
+                    - font-size: 1.4em
+                card_mod:
+                  style: |
+                    ha-card {
+                      background: rgba(0,0,0,0);
+                      border: none;
+                      box-shadow: none !important;
+                    }
+              - type: custom:gap-card
+                height: 5
+              - type: custom:hui-element
+                card_type: horizontal-stack
+                cards:
+                  - type: custom:hui-element
+                    card_type: button
+                    entity: select.p1s_printing_speed
+                    name: Silent
+                    icon: mdi:speedometer-slow
+                    tap_action:
+                      action: call-service
+                      service: select.select_option
+                      data:
+                        option: silent
+                      target:
+                        entity_id: select.p1s_printing_speed
+                    card_mod:
+                      style: |
+                        ha-card {
+                          box-shadow: none !important;
+                          background-color: rgba(0,0,0,0);
+                          border: none;
+                          --pbs-button-color: {% if is_state('select.p1s_printing_speed', 'Silent') or is_state('select.p1s_printing_speed', 'silent') %} yellow; {% else %} grey; {% endif %}
+                          --paper-item-icon-color: {% if is_state('select.p1s_printing_speed', 'Silent') or is_state('select.p1s_printing_speed', 'silent') %} yellow; {% else %} grey; {% endif %}
+                        }
+                  - type: custom:hui-element
+                    card_type: button
+                    entity: select.p1s_printing_speed
+                    name: Standard
+                    icon: mdi:speedometer-medium
+                    tap_action:
+                      action: call-service
+                      service: select.select_option
+                      data:
+                        option: standard
+                      target:
+                        entity_id: select.p1s_printing_speed
+                    card_mod:
+                      style: |
+                        ha-card {
+                          box-shadow: none !important;
+                          background-color: rgba(0,0,0,0);
+                          border: none;
+                          --paper-item-icon-color: {% if is_state('select.p1s_printing_speed', 'Standard') or is_state('select.p1s_printing_speed', 'standard') %} yellow; {% else %} grey; {% endif %}
+                        }
+                  - type: custom:hui-element
+                    card_type: button
+                    entity: select.p1s_printing_speed
+                    name: Sport
+                    icon: mdi:speedometer
+                    tap_action:
+                      action: call-service
+                      service: select.select_option
+                      data:
+                        option: sport
+                      target:
+                        entity_id: select.p1s_printing_speed
+                    card_mod:
+                      style: |
+                        ha-card {
+                          box-shadow: none !important;
+                          background-color: rgba(0,0,0,0);
+                          border: none;
+                          --paper-item-icon-color: {% if is_state('select.p1s_printing_speed', 'Sport') or is_state('select.p1s_printing_speed', 'sport') %} yellow; {% else %} grey; {% endif %}
+                        }
+                  - type: custom:hui-element
+                    card_type: button
+                    entity: select.p1s_printing_speed
+                    name: Ludicrous
+                    icon: mdi:speedometer
+                    tap_action:
+                      action: call-service
+                      service: select.select_option
+                      data:
+                        option: ludicrous
+                      target:
+                        entity_id: select.p1s_printing_speed
+                    card_mod:
+                      style: |
+                        ha-card {
+                          box-shadow: none !important;
+                          background-color: rgba(0,0,0,0);
+                          border: none;
+                          --paper-item-icon-color: {% if is_state('select.p1s_printing_speed', 'Ludicrous') or is_state('select.p1s_printing_speed', 'ludicrous') %} yellow; {% else %} grey; {% endif %}
+                        }
+              - type: custom:gap-card
+                height: 5
+              - type: custom:hui-element
+                card_type: horizontal-stack
+                cards:
+                  - type: custom:button-card
+                    variables:
+                      pause_entity: button.p1s_pause_printing
+                      start_entity: button.p1s_resume_printing
+                    entity: sensor.p1s_print_status
+                    name: >
+                      [[[  if (entity.state.toUpperCase() == 'RUNNING') return
+                      "Pause";
+                       else if (entity.state.toUpperCase() == 'PAUSE') return "Resume";
+                      else return '';  ]]]
+                    state:
+                      - value: RUNNING
+                        icon: mdi:pause
+                        color: orange
+                      - value: running
+                        icon: mdi:pause
+                        color: orange
+                      - value: PAUSE
+                        icon: mdi:play
+                        color: orange
+                      - value: pause
+                        icon: mdi:play
+                        color: orange
+                      - value: OFFLINE
+                        icon: mdi:void
+                        color: grey
+                      - value: offline
+                        icon: mdi:void
+                        color: grey
+                      - value: IDLE
+                        icon: mdi:void
+                        color: grey
+                      - value: idle
+                        icon: mdi:void
+                        color: grey
+                      - value: FAILED
+                        icon: mdi:void
+                        color: grey
+                      - value: failed
+                        icon: mdi:void
+                        color: grey
+                      - value: FINISH
+                        icon: mdi:void
+                        color: grey
+                      - value: finish
+                        icon: mdi:void
+                        color: grey
+                      - value: PREPARE
+                        icon: mdi:void
+                        color: grey
+                      - value: prepare
+                        icon: mdi:void
+                        color: grey
+                    tap_action:
+                      action: >
+                        [[[ if (entity.state.toUpperCase() == 'RUNNING' ||
+                        entity.state.toUpperCase() == 'PAUSE') return
+                        "call-service"; 
+
+                        else return "none";
+
+                        ]]]
+                      service: button.press
+                      service_data:
+                        entity_id: >
+                          [[[ if
+                          (states['sensor.p1s_print_status'].state.toUpperCase()
+                          == 'RUNNING') 
+                              return variables.pause_entity; 
+                              if (states['sensor.p1s_print_status'].state.toUpperCase() == 'PAUSE') 
+                              return variables.start_entity; 
+                            else return "";
+                            ]]]
+                    card_mod:
+                      style: |
+                        ha-card {
+                          box-shadow: none !important;
+                          background-color: rgba(0,0,0,0);
+                          border: none;
+                          --paper-item-icon-color: {% if is_state('sensor.p1s_print_status', 'RUNNING') or is_state('sensor.p1s_print_status', 'PAUSE') or is_state('sensor.p1s_print_status', 'running') or is_state('sensor.p1s_print_status', 'pause') %} orange; {% else %} grey; {% endif %}    
+                        }
+                  - type: custom:gap-card
+                  - type: custom:button-card
+                    entity: sensor.p1s_print_status
+                    name: >
+                      [[[  if (entity.state.toUpperCase() == 'RUNNING') return
+                      "Cancel";
+                       else if (entity.state.toUpperCase() =='PAUSE') return "Cancel";
+                      else return '';  ]]]
+                    confirmation:
+                      text: Cancel Print?
+                    state:
+                      - value: RUNNING
+                        icon: mdi:cancel
+                        color: red
+                      - value: running
+                        icon: mdi:cancel
+                        color: red
+                      - value: PAUSE
+                        icon: mdi:cancel
+                        color: red
+                      - value: pause
+                        icon: mdi:cancel
+                        color: red
+                      - value: OFFLINE
+                        icon: mdi:void
+                        color: grey
+                      - value: offline
+                        icon: mdi:void
+                        color: grey
+                      - value: IDLE
+                        icon: mdi:void
+                        color: grey
+                      - value: idle
+                        icon: mdi:void
+                        color: grey
+                      - value: FAILED
+                        icon: mdi:void
+                        color: grey
+                      - value: failed
+                        icon: mdi:void
+                        color: grey
+                      - value: FINISH
+                        icon: mdi:void
+                        color: grey
+                      - value: finish
+                        icon: mdi:void
+                        color: grey
+                      - value: PREPARE
+                        icon: mdi:void
+                        color: grey
+                      - value: prepare
+                        icon: mdi:void
+                        color: grey
+                    tap_action:
+                      action: >
+                        [[[ if (entity.state.toUpperCase() == 'RUNNING' ||
+                        entity.state.toUpperCase() == 'PAUSE') return
+                        "call-service";  else return "none"; ]]]
+                      service: button.press
+                      service_data:
+                        entity_id: button.p1s_stop_printing
+                    card_mod:
+                      style: |
+                        ha-card {
+                          box-shadow: none !important;
+                          background-color: rgba(0,0,0,0);
+                          border: none;
+                          --paper-item-icon-color: {% if is_state('sensor.p1s_print_status', 'RUNNING') or is_state('sensor.p1s_print_status', 'PAUSE') or is_state('sensor.p1s_print_status', 'running') or is_state('sensor.p1s_print_status', 'pause') %} red; {% else %} grey; {% endif %}
+                        }
+          - type: vertical-stack
+            cards:
+              - type: conditional
+                conditions:
+                  - condition: state
+                    entity: fan.p1s_aux_fan
+                    state_not: unavailable
+                card:
+                  type: custom:mushroom-fan-card
+                  entity: fan.p1s_aux_fan
+                  name: Aux Fan
+                  icon_animation: true
+                  show_percentage_control: true
+                  fill_container: false
+                  layout: horizontal
+              - type: conditional
+                card:
+                  type: custom:mushroom-fan-card
+                  entity: fan.p1s_chamber_fan
+                  name: Chamber Fan
+                  icon_animation: true
+                  show_percentage_control: true
+                  fill_container: false
+                  layout: horizontal
+                conditions:
+                  - condition: state
+                    entity: fan.p1s_chamber_fan
+                    state_not: unavailable
+              - type: conditional
+                card:
+                  type: custom:mushroom-fan-card
+                  entity: fan.p1s_cooling_fan
+                  name: Part Cooling Fan
+                  icon_animation: true
+                  show_percentage_control: true
+                  fill_container: false
+                  layout: horizontal
+                conditions:
+                  - condition: state
+                    entity: fan.p1s_cooling_fan
+                    state_not: unavailable
+              - type: conditional
+                card:
+                  type: custom:mushroom-number-card
+                  entity: number.p1s_nozzle_target_temperature
+                  name: Set Nozzle Temp
+                  layout: horizontal
+                  display_mode: buttons
+                conditions:
+                  - condition: state
+                    entity: number.p1s_nozzle_target_temperature
+                    state_not: unavailable
+              - type: conditional
+                card:
+                  type: custom:mushroom-number-card
+                  entity: number.p1s_bed_target_temperature
+                  name: Set Bed Temp
+                  display_mode: buttons
+                  layout: horizontal
+                conditions:
+                  - condition: state
+                    entity: number.p1s_bed_target_temperature
+                    state_not: unavailable
+            title: Fan + Temp Control
+          - type: vertical-stack
+            cards:
+              - type: custom:mushroom-entity-card
+                entity: switch.p1s_cam_p1s_cam_flash
+                name: AMS CAM Flash
+                icon: ''
+                layout: horizontal
+                tap_action:
+                  action: toggle
+              - type: custom:mushroom-entity-card
+                entity: switch.p1s_bento_box
+                name: Bento Box Filter
+                icon: ''
+                layout: horizontal
+                tap_action:
+                  action: toggle
+              - type: custom:mushroom-entity-card
+                entity: switch.p1s_power
+                name: P1S Power
+                icon: ''
+                layout: horizontal
+                tap_action:
+                  action: toggle
+            title: Accessory Control
+    header: {}
+    cards: []
+  - type: sections
+    max_columns: 3
+    icon: mdi:printer-eye
+    path: ''
+    sections:
+      - type: grid
+        cards:
+          - type: picture-entity
+            entity: camera.raspberrypi_main
+            name: HEVO2 — Live
+            camera_view: live
+            show_state: false
+            show_name: true
+            aspect_ratio: '16:9'
+            card_mod:
+              style: |
+                ha-card {
+                  border-radius: 18px;
+                  box-shadow: var(--ha-card-box-shadow, 0 2px 6px rgba(0,0,0,0.2));
+                  overflow: hidden;
+                }
+                .footer { padding: 8px 12px; }
+          - type: vertical-stack
+            cards:
+              - type: custom:mushroom-title-card
+                title: ''
+                subtitle: Print Details
+                alignment: center
+                card_mod:
+                  style: |
+                    ha-card { border-radius: 18px; }
+              - type: custom:mushroom-entity-card
+                entity: sensor.hevo2_printer_state
+                name: State
+                icon: mdi:printer-3d
+                layout: horizontal
+                fill_container: true
+                card_mod:
+                  style: |
+                    ha-card { border-radius: 18px; }
+                    .primary { font-size: 1.1rem; font-weight: 600; }
+                    .secondary { font-size: 0.95rem; }
+              - type: custom:mushroom-entity-card
+                entity: sensor.hevo2_progress
+                name: Progress
+                icon: mdi:progress-helper
+                layout: horizontal
+                fill_container: true
+                card_mod:
+                  style: |
+                    ha-card { border-radius: 18px; }
+                    .primary { font-size: 1.1rem; font-weight: 600; }
+                    .secondary { font-size: 0.95rem; }
+              - type: custom:mushroom-entity-card
+                entity: sensor.hevo2_current_layer
+                name: Layer
+                icon: mdi:layers
+                layout: horizontal
+                fill_container: true
+                card_mod:
+                  style: |
+                    ha-card { border-radius: 18px; }
+                    .primary { font-size: 1.1rem; font-weight: 600; }
+                    .secondary { font-size: 0.95rem; }
+              - type: custom:tabbed-card
+                tabs:
+                  - attributes:
+                      label: Overview
+                    card:
+                      type: vertical-stack
+                      cards:
+                        - type: entities
+                          title: Current Job
+                          entities:
+                            - entity: sensor.hevo2_filename
+                              name: File
+                            - entity: sensor.hevo2_object_height
+                              name: Object Height
+                            - entity: sensor.hevo2_total_layer
+                              name: Total Layers
+                            - entity: sensor.hevo2_current_layer
+                              name: Current Layer
+                            - entity: sensor.hevo2_progress
+                              name: Progress
+                            - entity: sensor.hevo2_print_time_left
+                              name: Time Left
+                            - entity: sensor.hevo2_print_eta
+                              name: ETA
+                            - entity: sensor.hevo2_print_duration
+                              name: Elapsed
+                            - entity: sensor.hevo2_print_projected_total_duration
+                              name: Projected Total
+                          card_mod:
+                            style: |
+                              ha-card { border-radius: 18px; padding-top: 6px; }
+                              .mdc-list-item { min-height: 36px; }
+                  - attributes:
+                      label: Details
+                    card:
+                      type: vertical-stack
+                      cards:
+                        - type: entities
+                          title: Queue + Slicer Estimates
+                          entities:
+                            - entity: sensor.hevo2_queue_state
+                              name: Queue State
+                            - entity: sensor.hevo2_jobs_in_queue
+                              name: Jobs In Queue
+                            - entity: sensor.hevo2_slicer_print_duration_estimate
+                              name: Slicer Duration Est.
+                            - entity: sensor.hevo2_slicer_print_time_left_estimate
+                              name: Slicer Time Left Est.
+                          card_mod:
+                            style: |
+                              ha-card { border-radius: 18px; padding-top: 6px; }
+                              .mdc-list-item { min-height: 36px; }
+                        - type: entities
+                          title: Filament + Messages
+                          entities:
+                            - entity: sensor.hevo2_filament_used
+                              name: Filament Used
+                            - entity: sensor.hevo2_current_display_message
+                              name: Display Message
+                            - entity: sensor.hevo2_current_print_message
+                              name: Print Message
+                            - entity: sensor.hevo2_printer_message
+                              name: Printer Message
+                          card_mod:
+                            style: |
+                              ha-card { border-radius: 18px; padding-top: 6px; }
+                              .mdc-list-item { min-height: 36px; }
+      - type: grid
+        cards:
+          - type: picture-entity
+            entity: camera.raspberrypi_thumbnail
+            name: HEVO2 — Thumbnail
+            camera_view: auto
+            show_state: false
+            aspect_ratio: '16:9'
+            card_mod:
+              style: |
+                ha-card { border-radius: 18px; overflow: hidden; }
+          - type: vertical-stack
+            title: Fan + Temp Control
+            cards:
+              - type: conditional
+                conditions:
+                  - condition: state
+                    entity: number.hevo2_extruder_target
+                    state_not: unavailable
+                card:
+                  type: custom:mushroom-number-card
+                  entity: number.hevo2_extruder_target
+                  name: Set Nozzle Temp
+                  layout: horizontal
+                  display_mode: buttons
+                  card_mod:
+                    style: |
+                      ha-card { border-radius: 18px; }
+              - type: custom:mushroom-entity-card
+                entity: sensor.hevo2_extruder_temperature
+                name: Nozzle Temp
+                icon: mdi:thermometer
+                layout: horizontal
+                card_mod:
+                  style: |
+                    ha-card { border-radius: 18px; }
+              - type: conditional
+                conditions:
+                  - condition: state
+                    entity: number.hevo2_bed_target
+                    state_not: unavailable
+                card:
+                  type: custom:mushroom-number-card
+                  entity: number.hevo2_bed_target
+                  name: Set Bed Temp
+                  layout: horizontal
+                  display_mode: buttons
+                  card_mod:
+                    style: |
+                      ha-card { border-radius: 18px; }
+              - type: custom:mushroom-entity-card
+                entity: sensor.hevo2_bed_temperature
+                name: Bed Temp
+                icon: mdi:radiator
+                layout: horizontal
+                card_mod:
+                  style: |
+                    ha-card { border-radius: 18px; }
+              - type: custom:mushroom-number-card
+                entity: number.hevo2_fan_speed
+                name: Fan Speed
+                layout: horizontal
+                display_mode: slider
+                card_mod:
+                  style: |
+                    ha-card { border-radius: 18px; }
+              - type: custom:mushroom-entity-card
+                entity: sensor.hevo2_extruder_fan
+                name: Fan (Extruder)
+                icon: mdi:fan
+                layout: horizontal
+                card_mod:
+                  style: |
+                    ha-card { border-radius: 18px; }
+          - type: vertical-stack
+            title: Control
+            cards:
+              - type: custom:mushroom-entity-card
+                entity: switch.hevo2
+                name: HEVO2 Power On
+                icon: mdi:power-plug
+                layout: horizontal
+                tap_action:
+                  action: call-service
+                  service: script.turn_on
+                  target:
+                    entity_id: script.hevo2_power_on
+              - type: custom:mushroom-entity-card
+                entity: script.hevo2_safe_shutdown_power_off
+                name: HEVO2 Safe Power Off
+                icon: mdi:power
+                layout: horizontal
+                tap_action:
+                  action: call-service
+                  service: script.turn_on
+                  target:
+                    entity_id: script.hevo2_safe_shutdown_power_off
+      - type: grid
+        cards:
+          - type: vertical-stack
+            title: Printer Controls
+            cards:
+              - type: custom:mushroom-number-card
+                entity: number.hevo2_speed_factor
+                name: Speed Factor
+                layout: horizontal
+                display_mode: slider
+                card_mod:
+                  style: |
+                    ha-card { border-radius: 18px; }
+              - type: grid
+                columns: 3
+                square: false
+                cards:
+                  - type: custom:button-card
+                    entity: button.hevo2_resume_print
+                    name: Resume
+                    icon: mdi:play
+                    tap_action:
+                      action: call-service
+                      service: button.press
+                      target:
+                        entity_id: button.hevo2_resume_print
+                  - type: custom:button-card
+                    entity: button.hevo2_pause_print
+                    name: Pause
+                    icon: mdi:pause
+                    tap_action:
+                      action: call-service
+                      service: button.press
+                      target:
+                        entity_id: button.hevo2_pause_print
+                  - type: custom:button-card
+                    entity: button.hevo2_cancel_print
+                    name: Cancel
+                    icon: mdi:stop
+                    tap_action:
+                      action: call-service
+                      service: button.press
+                      target:
+                        entity_id: button.hevo2_cancel_print
+                  - type: custom:button-card
+                    entity: button.hevo2_home_all_axes
+                    name: Home All
+                    icon: mdi:home
+                    tap_action:
+                      action: call-service
+                      service: button.press
+                      target:
+                        entity_id: button.hevo2_home_all_axes
+                  - type: custom:button-card
+                    entity: button.hevo2_home_x_axis
+                    name: Home X
+                    icon: mdi:axis-x-arrow
+                    tap_action:
+                      action: call-service
+                      service: button.press
+                      target:
+                        entity_id: button.hevo2_home_x_axis
+                  - type: custom:button-card
+                    entity: button.hevo2_home_y_axis
+                    name: Home Y
+                    icon: mdi:axis-y-arrow
+                    tap_action:
+                      action: call-service
+                      service: button.press
+                      target:
+                        entity_id: button.hevo2_home_y_axis
+                  - type: custom:button-card
+                    entity: button.hevo2_home_z_axis
+                    name: Home Z
+                    icon: mdi:axis-z-arrow
+                    tap_action:
+                      action: call-service
+                      service: button.press
+                      target:
+                        entity_id: button.hevo2_home_z_axis
+                  - type: custom:button-card
+                    entity: button.hevo2_emergency_stop
+                    name: E-Stop
+                    icon: mdi:alert-octagon
+                    styles:
+                      card:
+                        - border: 2px solid var(--error-color)
+                    tap_action:
+                      action: call-service
+                      service: button.press
+                      target:
+                        entity_id: button.hevo2_emergency_stop
+                  - type: custom:button-card
+                    entity: button.hevo2_server_restart
+                    name: Restart Moonraker
+                    icon: mdi:restart
+                    tap_action:
+                      action: call-service
+                      service: button.press
+                      target:
+                        entity_id: button.hevo2_server_restart
+                  - type: custom:button-card
+                    entity: button.hevo2_host_restart
+                    name: Host Restart
+                    icon: mdi:power-cycle
+                    tap_action:
+                      action: call-service
+                      service: button.press
+                      target:
+                        entity_id: button.hevo2_host_restart
+                  - type: custom:button-card
+                    entity: button.hevo2_host_shutdown
+                    name: Host Shutdown
+                    icon: mdi:power
+                    tap_action:
+                      action: call-service
+                      service: button.press
+                      target:
+                        entity_id: button.hevo2_host_shutdown
+          - type: custom:tabbed-card
+            tabs:
+              - attributes:
+                  label: Totals
+                card:
+                  type: entities
+                  title: Totals
+                  entities:
+                    - entity: sensor.hevo2_longest_print
+                      name: Longest Print
+                    - entity: sensor.hevo2_totals_jobs
+                      name: Total Jobs
+                    - entity: sensor.hevo2_totals_print_time
+                      name: Total Print Time
+                    - entity: sensor.hevo2_totals_filament_used
+                      name: Total Filament Used
+                  card_mod:
+                    style: |
+                      ha-card { border-radius: 18px; padding-top: 4px; }
+                      .mdc-list-item { min-height: 34px; }
+              - attributes:
+                  label: System
+                card:
+                  type: entities
+                  title: System
+                  entities:
+                    - entity: sensor.hevo2_mcu_temp
+                      name: MCU Temp
+                    - entity: sensor.hevo2_soc_temp
+                      name: SoC Temp
+                    - entity: sensor.hevo2_mcu_load
+                      name: MCU Load
+                    - entity: sensor.hevo2_system_load
+                      name: System Load
+                    - entity: sensor.hevo2_memory_used
+                      name: Memory Used
+                    - entity: sensor.hevo2_mcu_awake
+                      name: MCU Awake
+                    - entity: sensor.hevo2_mcu_btt_adxl345_awake
+                      name: ADXL345 Awake
+                    - type: divider
+                    - entity: sensor.hevo2_extruder_power
+                      name: Extruder Power
+                    - entity: sensor.hevo2_bed_power
+                      name: Bed Power
+                  card_mod:
+                    style: |
+                      ha-card { border-radius: 18px; padding-top: 4px; }
+                      .mdc-list-item { min-height: 34px; }
+              - attributes:
+                  label: Position
+                card:
+                  type: entities
+                  title: Toolhead
+                  entities:
+                    - entity: sensor.hevo2_toolhead_position_x
+                      name: X
+                    - entity: sensor.hevo2_toolhead_position_y
+                      name: 'Y'
+                    - entity: sensor.hevo2_toolhead_position_z
+                      name: Z
+                  card_mod:
+                    style: |
+                      ha-card { border-radius: 18px; padding-top: 4px; }
+                      .mdc-list-item { min-height: 34px; }
+            card_mod:
+              style: |
+                ha-card { border-radius: 18px; }
+    title: HEVO2
+    cards: []
